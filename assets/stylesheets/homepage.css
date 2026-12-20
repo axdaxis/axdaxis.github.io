@@ -184,12 +184,27 @@ button:hover {
     height: 100%;
     max-width: 100%;
 }
-.ytEmbeds {
+.ytEmbedContainer {
+    box-sizing: border-box;
+}
+.ytPlaceholder, .ytEmbed {
+    max-width: 100%;
     aspect-ratio: 16/9;
     border-radius: 4px; 
-    margin-left: 5px;
-    margin-right: 5px;
 }
+.ytPlaceholder {
+    width: 100%;
+    height: 100%;
+    text-align: left;
+    display: inline-block;
+    vertical-align: middle;
+    background-size: cover;
+    cursor: pointer;
+}
+.playSymbol {
+    font-size: 36px !important;
+    padding: 16px;
+} 
 .ytPlaylistEmbed {
     display: flex;
     flex-direction: column;

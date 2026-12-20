@@ -429,6 +429,7 @@ function spoilerToggle(toggle) {
     if (spoilered.length > 0) {
         for (i = 0; i < spoilered.length; i++) {
             spoilered[i].style.filter = toggle ? "blur(8px)" : "none";
+            spoilered[i].style.pointerEvents = toggle ? "none" : "auto";
         }
     }
 }

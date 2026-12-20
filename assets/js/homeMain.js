@@ -4,10 +4,13 @@ const menuLinks = document.getElementsByClassName("menuLinks")[0];
 const dropDownToggle = document.getElementById("dropdownToggle");
 const dropdownLinks = document.getElementById("dropdownContent");
 const dropdownPortal = document.getElementById("dropdownPortal");
+loaded = false;
 
 // Stuff for the playlist switcher
 const selectElement = document.getElementById("playlistselection"); 
 const playlistEmbed = document.getElementById("Dax009Playlist");
+const ytEmbedContainer = document.getElementsByClassName("ytEmbedContainer")[0];
+const ytPlaceholder = document.getElementsByClassName("ytPlaceholder")[0];
 const baseURL = "https://www.youtube-nocookie.com/embed/videoseries?playsinline=0&rel=0&origin=https://dax009.ink&enablejsapi=1&list=";
 
 // Audio widget
@@ -74,8 +77,40 @@ const playlistIDs = [
 ];
 selectElement.addEventListener("change", () => {
     //alert(baseURL + playlistIDs[selectElement.value]);
+    if (loaded == false) {
+        playlistEmbed.style.display = "block";
+        ytPlaceholder.remove();
+        ytEmbedContainer.removeEventListener("mouseenter", loadOnce)
+        loaded = true;
+    }
     playlistEmbed.src = baseURL + playlistIDs[selectElement.value];
 });
+// yt embed preloader/loader thing
+ytEmbedContainer.addEventListener("mouseenter", loadOnce)
+/*
+async function loadThumbnail() {
+    alert('hi')
+    const url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCXakrxvcr8Hl2bB30wGPDrQ"
+    try {
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error(`Response status: ${response.status}`);
+        }
+        alert("yay")
+    } catch(err) {
+        alert("FUCK");
+    }
+}
+
+loadThumbnail();
+*/
+function loadOnce() {
+    playlistEmbed.style.display = "block";
+    playlistEmbed.src = baseURL + "UUXakrxvcr82bB30wGPDrQ";
+    ytPlaceholder.remove();
+    ytEmbedContainer.removeEventListener("mouseenter", loadOnce)
+    loaded = true;
+}
 
 // Audio embed
 const audioFiles = [
