@@ -106,7 +106,6 @@ loadThumbnail();
 */
 function loadOnce() {
     playlistEmbed.style.display = "block";
-    playlistEmbed.src = baseURL + "UUXakrxvcr82bB30wGPDrQ";
     ytPlaceholder.remove();
     ytEmbedContainer.removeEventListener("mouseenter", loadOnce)
     loaded = true;

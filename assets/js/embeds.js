@@ -443,16 +443,16 @@ async function tumblrWidgetLoad(json) {
     switch (currentToggle) {
         case "true": // Hide spoilers
             spoilerValue = true;
-            antiSpoilersToggle.toggled = true;
+            spoilerToggle(true)
             break;
         case "false": // Don't hide spoilers
             spoilerValue = false;
             antiSpoilersToggle.toggled = false;
             break;
         default: // No value
-            spoilerValue = false;
-            antiSpoilersToggle.toggled = false;
-            setCookie("antiSpoilers", false)
+            setCookie("antiSpoilers", "true")
+            spoilerValue = true;
+            spoilerToggle(true)
             break;
     }
     antiSpoilersToggle.disabled = false;
@@ -650,7 +650,7 @@ antiSpoilersToggle.addEventListener("change", () => {
 
 function setCookie(name, value) {
     var expires = "";
-    document.cookie = name + "=" + (value || "")  + "; max-age=2147483647; path=/";
+    document.cookie = name + "=" + (value.toString() || "")  + "; max-age=2147483647; path=/";
 }
 function getCookie(name) {
     var nameEQ = name + "=";
