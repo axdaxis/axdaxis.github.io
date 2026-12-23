@@ -86,7 +86,7 @@ selectElement.addEventListener("change", () => {
     playlistEmbed.src = baseURL + playlistIDs[selectElement.value];
 });
 // yt embed preloader/loader thing
-ytEmbedContainer.addEventListener("mouseenter", loadOnce)
+ytEmbedContainer.addEventListener("click", loadOnce)
 /*
 async function loadThumbnail() {
     alert('hi')

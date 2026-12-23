@@ -170,25 +170,29 @@
         </div>
         <div class="main"> <!-- The primary section -->
             <div class="firstSection">
-                <div class="about section">
-                    <div>
-                        <img id="daxLogo" alt="Dax009's logo" title="Dax009's logo" src="/images/logo500px.png"/>
-                        <span>Hey! I'm Dax, aka Dax009 or axdaxis.</span>
-                        <p>I'm just your average dude, basically. I enjoy coding (sometimes), makin' videos, screwing with tech, and more. Wanna know more (borderline useless) info? <a href="/about/">Check this out!</a></p>
-                        <span>Stuff I've made:</span>
-                        <span><a href="https://chromewebstore.google.com/detail/roblox-audio-downloader/beonfijfkkhcdidijfmiohnajkpinled?hl=en">ROBLOX Audio Downloader</a>, <a href="https://daxbot.dax009.ink">DaxBot</a> <a href="https://discord.com/oauth2/authorize?client_id=491024648696233984">(invite)</a>, <a href="https://youtube.com/Dax009">hordes of YouTube videos</a>, and <a href="https://github.com/axdaxis/axdaxis.github.io">this website.</a></span>
-                        <p id="localTime">My local time is: </p>
+                <div class="doubleSection">
+                    <div class="about section">
+                        <div>
+                            <span>Hey! I'm Dax. (or axdaxis. or Dax009.... yeah...)</span>
+                            <p>I'm just here... sometimes I code, make videos, tinker with stupid tech, and more. Wanna know more? <a href="/about/">Here. I guess</a></p> 
+                            <span>Stuff I've made:</span>
+                            <span><a href="https://chromewebstore.google.com/detail/roblox-audio-downloader/beonfijfkkhcdidijfmiohnajkpinled?hl=en">ROBLOX Audio Downloader</a>, <a href="https://daxbot.dax009.ink">DaxBot</a> <a href="https://discord.com/oauth2/authorize?client_id=491024648696233984">(invite)</a>, <a href="https://youtube.com/Dax009">hordes of YouTube videos</a>, and <a href="https://github.com/axdaxis/axdaxis.github.io">this website.</a></span>
+                            <p id="localTime">My local time is: </p>
+                        </div>
+
                     </div>
-                    <div class="statusBadges"> <!-- Discord statusbadges.  <!-- Top menubar -->
-                            <img src="https://api.statusbadges.me/badge/status/244224554686218240?style=flat-square" alt="status">
-                            <img src="https://api.statusbadges.me/badge/playing/244224554686218240?style=flat-square" alt="playing">
-                            <img src="https://api.statusbadges.me/badge/vscode/244224554686218240?style=flat-square" alt="vscode">
-                            <a href="https://api.statusbadges.me/openspotify/244224554686218240" target="_blank" rel="noopener"><img src="https://api.statusbadges.me/badge/spotify/244224554686218240?style=flat-square" alt="spotify"></a>
+                    <div class="statuses section">
+                        <div class="topStatusContainer">
+                            <img id="daxLogo" alt="Dax009's logo" title="Dax009's current Discord profile picture" src="https://daxsitedata.xx33lol.workers.dev/pfp"/> 
+                            <div class="statusContainer">
+                                
+                            </div>
+                        </div>
+                        <div>
+                            <ws-widget type="lastfm" iid="1647"></ws-widget>
+                        </div>
                     </div>
                 </div>
-                <!-- <div class="presenceStatuses section">
-
-                </div> -->
                 <div class="embeds section"> <!-- YT video embed. -->
                     <div class="ytPlaylistEmbed">
                         <select id="playlistselection">
@@ -243,9 +247,16 @@
 
             </div>
             <div class="sidebar"> <!-- Sidebar holder -->
-                <div class="wsWidgets sideSection section">
-                    <ws-widget type="lastfm" iid="1647"></ws-widget>
-                    <ws-widget type="weather" iid="1643" width="100%"></ws-widget>
+                <div class="extWidgets sideSection section">
+                    <div class="ytData">
+                        <a href="https://youtube.com/@axdaxis" target="_blank"><div class="ytDataHeader"><img src="/images/yt.svg" class="ytIcon"><span>Dax009</span></div></a>
+                        <div class="ytMetrics">
+                            <p class="ytSubs">Subscribers:</p>
+                            <p class="ytViews">Views:</p>
+                            <p class="ytVids">Videos:</p>
+                        </div>
+                    </div>
+                    <ws-widget type="weather" iid="1643"></ws-widget>
                 </div>
                 <div class="tumblrEmbed sideSection section"> <!-- Tumblr widget -->
                     <div id="tumblrEmbedBanner">

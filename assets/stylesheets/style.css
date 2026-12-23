@@ -33,6 +33,26 @@ a {
 .pixelated {
     image-rendering: crisp-edges;
 }
+.wavy {
+  animation-name: wavy;
+  animation-duration: 1.6s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  position: relative;
+  top: 0;
+  left: 0;
+}
+@keyframes wavy {
+  0% {
+    top: 0px;
+  }
+  50% {
+    top: -10px;
+  }
+  100% {
+    top: 0px;
+  }
+}
 @font-face {
     font-family: '8bitOperator JVE';
     src: url('/assets/fonts/8bitoperator-JVE.eot');

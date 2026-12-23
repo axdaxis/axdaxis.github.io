@@ -68,10 +68,38 @@ const quoteList = [
     "<i>It's #LetTheAirOutOfYourCoworkersTiresMonday</i>", // https://twitter.com/wormpuller/status/2081758505543831574
     `"Sjelter"?`, // https://deltarune.wiki/w/Thank_you_survey
     "<i>Hey everyone, I'm being bullied by a preteen? Please advise?</i>", // https://isat-script-project.neocities.org/events/tutorial#!s1!Hey%20everyone,%20I'm%20being%20bullied%20by%20a%20preteen?%20Please%20advise?
-    "<i>Parsley! Cut! Stab! Cut! Nap! Stab! Look!</i>" // https://hushbugger.github.io/deltarune/text/#en:5:obj_dw_fcastle_cafe_slash_Other_13_gml_2653_0
+    "<i>Parsley! Cut! Stab! Cut! Nap! Stab! Look!</i>", // https://hushbugger.github.io/deltarune/text/#en:5:obj_dw_fcastle_cafe_slash_Other_13_gml_2653_0
+    "Bro mature is just feed food and items", // twitter,
+    "[wave]Have you tried :Not Dying???;", // https://isat-script-project.neocities.org/acts/act2/intro2#!s1!Have%20you%20tried%20Not%20Dying???
+    "<i>You could Genuinely be going through it And also then you receive an Email</i>", // https://twitter.com/SillyBWoman/status/2131119436635504724
+    "<i>you can be anyone you want at the bowling alley</i>", // https://twitter.com/girl_dicc/status/2130854069229285873
+    "<i>last night was a peggle trickshot bruh</i>", // https://twitter.com/blllocky/status/2134547428380434508
+    "<i>please stop attacking my glowing red weakpoint</i>", // https://twitter.com/cavempty_/status/2134309464782094360
+    "<i>* Doing... my Freakinge... MAKE-UP??</i>", // https://hushbugger.github.io/deltarune/text/#en:3:obj_readable_room1_slash_Other_10_gml_2408_0
+    "sorry i couldn't hear you over my internal monologue", // some random tumblr post
+    "exposing gran gran to woke medias", // - Nebula
+    "<i>i want pickles</i>",  // objectiblud  
 ];
+
+//https://codepen.io/zachkrall/pen/MWWGMPx
 function rollQuote(element) {
-    element.innerHTML = quoteList[Math.floor(Math.random() * quoteList.length)];
+    randomQuote = quoteList[Math.floor(Math.random() * quoteList.length)];
+    if (randomQuote.includes("[wave]")) {
+        randomQuote = randomQuote.substring(6);
+        splitPart = randomQuote.split(':').pop().split(';')[0];
+        randomQuote = randomQuote.replace(/\:.*?\;/, '' );
+        randomQuote += splitPart.split("").map(letter => {
+          return `<span>` + letter + `</span>`;
+        }).join("");
+        element.innerHTML = randomQuote;
+        Array.from(element.children).forEach((span, index) => {
+        setTimeout(() => {
+            span.classList.add("wavy");
+            }, index * 60);
+        });
+    } else {
+        element.innerHTML = randomQuote;
+    }
 }
 function creditNumberNotActuallyLuhnAlgorithmButIdgaf() {
     const minCeiled = Math.ceil(1000000000000000);
@@ -198,11 +226,40 @@ function createStatusIcon(type, status) {
     }
     newIcon.classList.add("statusPlatformIcon");
     return newIcon;
+}*/
+    
+const statusContainer = document.getElementsByClassName("statusContainer")[0];
+function createStatusElement(presenceClass, text, iconValue, url) {
+    if (text == "") return
+    if (url != "") {
+        // handle url
+    }
+    let icon = document.createElement("span");
+    icon.classList.add("material-symbols-outlined");
+    icon.innerText = iconValue;
+    let element = document.createElement("span");
+    element.innerText = text;
+    element.classList.add("presenceStatus", (presenceClass + "Status"));
+    element.insertAdjacentElement("afterbegin", icon)
+    statusContainer.appendChild(element);
 }
 
 async function grabPresence() {
     const url = "https://api.statusbadges.me/presence/244224554686218240";
-    const presenceStatuses = document.getElementsByClassName("presenceStatuses")[0];
+
+    // defaults
+    let offline = false;
+    let activeStatus = ""; // online/idle/dnd/offline
+    let customStatus = ""; // custom statuses
+    let playingStatus = ""; // games.. obsidian?
+    let watchingStatus = ""; // placeholder - does StatusBadges return that?
+    let watchingUrl = ""; // yt url ? i think
+    let codingStatus = ""; // vsc and whatnot
+    /*let listeningSpot = false; // if listening on spotify... it'll add like, a link, whatever
+    let listeningLink = "https://api.statusbadges.me/openspotify/244224554686218240" // spotify url or whatever
+    let listeningStatus = ""; // spotify, etc*/
+
+    //const presenceStatuses = document.getElementsByClassName("presenceStatuses")[0];
     try {
         const response = await fetch(url);
         if (!response.ok) {
@@ -211,8 +268,67 @@ async function grabPresence() {
 
         const json = await response.json();
         // check offline
-        if (json.status == "offline") { return }
+        // later: implement client_status
+        switch (json.status) { 
+            case "online":
+                activeStatus = "Currently online";
+                break
+            case "idle":
+                activeStatus = "Currently idle";
+                break
+            case "dnd":
+                activeStatus = "Currently do not disturb";
+                break
+            case "offline":
+                activeStatus = "Currently offline";
+                offline = true;
+                break
+        }
 
+        if (json.activities) {
+            json.activities.forEach(activity => {
+                //console.log(activity)
+                switch (activity.type) {
+                    case 0: // Playing __
+                        playingStatus = "Playing " + activity.name;
+                        break
+                        //todo: separate coding
+                        // do something with activity.details
+                    case 1: // Streaming __
+                        // not implemented yet 
+                        break
+                    case 2: // Listening to __
+                        /*listeningStatus = "Listening to " + activity.details + (activity.state ? (" by " + activity.state): "");
+                        (activity.name == "Spotify" && activity.id == "spotify:1") ? listeningSpot = true : null*/
+                        // both of my main music players have lastfm scrobbling support so im just gonna use the widgetstar thing
+                        break
+                    case 3: // Watching __
+                        // atm i only really wanna implement this for yt thru WatchDis so
+                        if (activity.name == "YouTube" && activity["details_url"] && activity["details_url"].includes("youtu.be")) {
+                            watchingStatus = "Watching " + activity.state + " on " + activity.name;
+                            watchingUrl = activity["details_url"];
+                        }
+                        break
+                    case 4: // Custom statuses
+                        customStatus = activity.state;
+                        break
+                    case 5: // Competing in (? idk what uses this)
+                        // not implemented
+                        break
+                }   
+            })
+        }
+
+        createStatusElement(json.status, activeStatus, "bedtime")
+        if (!offline) {
+            createStatusElement("custom", customStatus, "edit")
+            createStatusElement("playing", playingStatus, "videogame_asset")
+            createStatusElement("watching", watchingStatus, "video_library", watchingUrl)
+            createStatusElement("coding", codingStatus, "code")
+            //createStatusElement("listening", listeningStatus, listeningLink)
+        }
+
+        /*
         let clientStatus = json.client_status;
         let statusSetAlready = false;
         if (clientStatus.hasOwnProperty("desktop")) {
@@ -249,16 +365,40 @@ async function grabPresence() {
                 presenceStatuses.append(statusIcon);
             }
         }
+        */
+        
 
-
-
-        console.log(json)
+        //console.log(json)
     } catch (error) {
         console.error(error.message);
-        presenceStatuses.innerText = 'Unable to fetch Discord presence info - ' + error.message;  // Very sad!
+        statusContainer.innerText = 'Unable to fetch Discord presence info - ' + error.message;  // Very sad!
     }
 }
-*/
+
+// yt widget 
+const ytSubs = document.getElementsByClassName("ytSubs")[0];
+const ytViews = document.getElementsByClassName("ytViews")[0];
+const ytVids = document.getElementsByClassName("ytVids")[0];
+
+async function grabYTData() {
+    const url = "https://daxsitedata.xx33lol.workers.dev/yt";
+    try {
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error(`Response status: ${response.status}`);
+        }
+
+        const json = await response.json();
+        ytSubs.innerText += ` ${Number(json.subscriberCount).toLocaleString("en-us")}`
+        ytViews.innerText += ` ${Number(json.viewCount).toLocaleString("en-us")}`
+        ytVids.innerText += ` ${Number(json.videoCount).toLocaleString("en-us")}`
+
+    } catch (err) {
+        console.error(err);
+    }
+}
+
+
 // Tumblr widget js
 var tumblrStart = 0;
 const antiSpoilersToggle = document.querySelector("#spoilersToggle");
@@ -629,10 +769,11 @@ async function tumblrWidgetLoad(json) {
         tumblrPageButtons.remove();
     }
 }
+timeSyncSet();
 quotePageLoad();
 getWidgetData();
-timeSyncSet();
-//grabPresence();
+grabYTData();
+grabPresence();
 
 quoteText.addEventListener('click', function() {
     rollQuote(quoteText);
